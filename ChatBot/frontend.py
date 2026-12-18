@@ -18,6 +18,9 @@ from langchain_core.messages import (
 from langchain_google_genai import ChatGoogleGenerativeAI
 
 from dotenv import load_dotenv
+import os
+
+os.environ['LANGCHAIN_PROJECT'] = 'ChatBot Tracing'
 
 
 load_dotenv()
@@ -262,7 +265,11 @@ if user_input:
     CONFIG = {
         "configurable": {
             "thread_id": thread_id
-        }
+        },
+        "metadata":{
+            "thread_id":st.session_state["thread_id"]
+        },
+        "run_name":"chat_turn"
     }
 
 
